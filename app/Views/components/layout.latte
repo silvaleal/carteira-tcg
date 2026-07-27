@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="{$_ENV['APP_LOCATE']}">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{$_ENV['APP_NAME']}</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+</head>
+
+<body class="bg-zinc-200">
+    {php $error = \PureSession\PureSession::get('error', [])}
+    {if $error}
+        <div class="bg-red-500 text-white p-4 rounded-md">
+                {\PureSession\PureSession::flash('error')}
+            </div>
+    {/if}
+
+    {php $success = \PureSession\PureSession::get('success', [])}
+    {if $success}
+        <div class="bg-green-500 text-white p-4 rounded-md">
+                {\PureSession\PureSession::flash('success')}
+            </div>
+    {/if}
+
+    {include content}
+</body>
+
+</html>
